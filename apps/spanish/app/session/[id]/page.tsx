@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, use } from "react";
 import { useRouter } from "next/navigation";
 import supabase from "@/supabaseClient";
 import { Button } from "@/components/ui/button";
@@ -29,7 +29,8 @@ interface ChatSession {
   created_at: string;
 }
 
-export default function SessionPage({ params }: { params: { id: string } }) {
+export default function SessionPage(props: { params: Promise<{ id: string }> }) {
+  const params = use(props.params);
   const router = useRouter();
   const [session, setSession] = useState<ChatSession | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);

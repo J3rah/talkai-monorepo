@@ -2,10 +2,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import composio from '@/lib/composio';
 
-export async function GET(
-  req: NextRequest,
-  { params }: { params: { toolkit: string } }
-) {
+export async function GET(req: NextRequest, props: { params: Promise<{ toolkit: string }> }) {
+  const params = await props.params;
   try {
     // TODO: Replace with your actual user logic
     const userId = 'user@email.com';

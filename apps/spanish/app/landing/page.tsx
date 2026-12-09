@@ -1,28 +1,10 @@
 import { Metadata } from 'next';
-import dynamic from 'next/dynamic';
+import { Chat, TrialChat, AuthAwareButtons, AuthenticatedLanding } from "@/components/ClientDynamic";
 import { Badge } from '@/components/ui/badge';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Star } from 'lucide-react';
 import AutoReload from '@/components/AutoReload';
 import ConfettiHeart, { ConfettiStars } from '@/components/ConfettiHeart';
-
-const Chat = dynamic(() => import("@/components/Chat"), {
-  ssr: false,
-});
-
-const TrialChat = dynamic(() => import("@/components/TrialChat"), {
-  ssr: false,
-});
-
-// Client component for auth-aware buttons
-const AuthAwareButtons = dynamic(() => import("@/components/AuthAwareButtons"), {
-  ssr: false,
-});
-
-// Client component for authenticated landing content
-const AuthenticatedLanding = dynamic(() => import("@/components/AuthenticatedLanding"), {
-  ssr: false,
-});
 
 export const metadata: Metadata = {
   title: 'TalkAI - Your AI Therapist | 24/7 Mental Health Support',
@@ -64,13 +46,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function LandingPage({
-  searchParams,
-}: {
-  searchParams: { trial?: string };
-}) {
+export default async function LandingPage(
+  props: {
+    searchParams: Promise<{ trial?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const isTrialMode = searchParams.trial === 'true';
-  
+
   // If trial mode, show trial chat with conditional header
   if (isTrialMode) {
     return (

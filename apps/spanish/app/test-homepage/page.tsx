@@ -1,5 +1,5 @@
 import { getHumeAccessToken } from "@/utils/getHumeAccessToken";
-import dynamic from "next/dynamic";
+import { Chat, TrialChat, LandingPage, AuthAwareButtons } from "@/components/ClientDynamic";
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import React from "react";
@@ -9,32 +9,16 @@ import { Star } from "lucide-react";
 import ConfettiHeart, { ConfettiStars } from "@/components/ConfettiHeart";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-const Chat = dynamic(() => import("@/components/Chat"), {
-  ssr: false,
-});
-
-const TrialChat = dynamic(() => import("@/components/TrialChat"), {
-  ssr: false,
-});
-
-const LandingPage = dynamic(() => import("@/components/LandingPage"), {
-  ssr: false,
-});
-
-// Client component for auth-aware buttons
-const AuthAwareButtons = dynamic(() => import("@/components/AuthAwareButtons"), {
-  ssr: false,
-});
-
-export default async function TestHomePage({
-  searchParams,
-}: {
-  searchParams: { trial?: string };
-}) {
+export default async function TestHomePage(
+  props: {
+    searchParams: Promise<{ trial?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const isTrialMode = searchParams.trial === 'true';
-  
+
   // Check authentication
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -48,7 +32,7 @@ export default async function TestHomePage({
   );
   const { data: { session } } = await supabase.auth.getSession();
   const isAuthenticated = !!session;
-  
+
   // Fetch Hume access token only when it will be required
   let accessToken: string | null = null;
   if (isTrialMode || isAuthenticated) {
