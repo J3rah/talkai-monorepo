@@ -26,7 +26,7 @@ export default async function Page({
   const isTrialMode = searchParams.trial === 'true';
   
   // Check authentication
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,

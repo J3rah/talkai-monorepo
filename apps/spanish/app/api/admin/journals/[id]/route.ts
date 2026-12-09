@@ -24,7 +24,8 @@ async function authenticateAdmin(request: NextRequest) {
   return { user } as const;
 }
 
-export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const authRes = await authenticateAdmin(request);
   if ('error' in authRes) {
     return NextResponse.json({ error: authRes.error }, { status: authRes.status ?? 401 });

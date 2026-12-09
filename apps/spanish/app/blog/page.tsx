@@ -432,11 +432,12 @@ const blogPosts = [
   }
 ];
 
-export default function BlogPage({
-  searchParams,
-}: {
-  searchParams: { category?: string };
-}) {
+export default async function BlogPage(
+  props: {
+    searchParams: Promise<{ category?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const selectedCategory = searchParams.category;
   const featuredPosts = blogPosts.filter(post => post.featured);
   const filteredPosts = selectedCategory 
